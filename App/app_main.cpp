@@ -1,11 +1,10 @@
-#include "main.h"
 #include <iostream>
+#include "main.h"
 // Pułapka na dynamiczną alokację pamięci (malloc / new).
 // Jeśli jakaś biblioteka spróbuje zaalokować pamięć na stercie, program zatrzyma się tutaj.
 extern "C" void* __wrap_malloc(size_t /*size*/) {
     Error_Handler();
     return nullptr;
-
 }
 
 // Mostek dla przerwań sprzętowych HAL -> obiekty C++
