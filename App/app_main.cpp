@@ -5,6 +5,7 @@
 extern "C" void* __wrap_malloc(size_t /*size*/) {
     Error_Handler();
     return nullptr;
+    std::cout << "mama";
 }
 
 // Mostek dla przerwań sprzętowych HAL -> obiekty C++
