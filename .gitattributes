@@ -8,3 +8,6 @@
 Drivers/** linguist-generated=true
 Middlewares/** linguist-generated=true
 Core/** linguist-generated=true
+startup_*.s linguist-generated=true
+*.ld linguist-generated=true
+cmake/** linguist-generated=true
