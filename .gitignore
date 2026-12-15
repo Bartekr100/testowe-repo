@@ -1,0 +1,30 @@
+# Build outputs
+build/
+Debug/
+Release/
+tests/build/
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.d
+*.o
+*.obj
+
+# Local IDE & Editor files
+.vscode/
+.settings/
+.metadata/
+.cache/
+*.launch
+compile_commands.json
+CMakeUserPresets.json
+
+# OS files
+.DS_Store
+Thumbs.db.clangd
+
+# Local tool caches
+.clangd
+.mxproject

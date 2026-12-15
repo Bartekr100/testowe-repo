@@ -1,0 +1,44 @@
+name: Build STM32 Firmware & Check Quality
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM GCC Toolchain & CMake
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi cmake ninja-build
+
+      - name: Configure CMake
+        run: cmake --preset Debug
+
+      - name: Build Firmware
+        run: cmake --build --preset Debug
+
+      - name: Print Firmware Size
+        run: arm-none-eabi-size build/Debug/*.elf
+
+  format-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+
+      - name: Check C++ formatting
+        run: find App -type f \( -name "*.cpp" -o -name "*.hpp" \) | xargs -r clang-format --dry-run --Werror

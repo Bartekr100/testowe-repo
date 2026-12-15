@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.ioc text eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+
+Drivers/** linguist-generated=true
+Middlewares/** linguist-generated=true
+Core/** linguist-generated=true
